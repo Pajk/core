@@ -40,6 +40,20 @@ class TuyaEventEntityDescription(TuyaEntityDescription, EventEntityDescription):
 # default status set of each category (that don't have a set instruction)
 # end up being events.
 EVENTS: dict[DeviceCategory, tuple[TuyaEventEntityDescription, ...]] = {
+    DeviceCategory.DGHSXJ: (
+        # Neither of these reports the doorbell being rung, which is what the
+        # doorbell device class stands for; they carry what it sent along
+        TuyaEventEntityDescription(
+            key=DPCode.ALARM_MESSAGE,
+            translation_key="doorbell_message",
+            wrapper_class=Base64Utf8StringEventWrapper,
+        ),
+        TuyaEventEntityDescription(
+            key=DPCode.DOORBELL_PIC,
+            translation_key="doorbell_picture",
+            wrapper_class=Base64Utf8RawEventWrapper,
+        ),
+    ),
     DeviceCategory.SP: (
         # Neither of these reports the doorbell being rung, which is what the
         # doorbell device class stands for; they carry what it sent along
